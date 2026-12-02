@@ -15,15 +15,14 @@ Great for lip-sync use cases and fully compatible with the
 MIT licensed, doesn't use eSpeak or any other GPL-licensed
 module.
 
-- **Cons**: Only the latest desktop browsers have
-[WebGPU support](https://caniuse.com/webgpu) enabled by default,
+- **Cons**: Not all browsers have
+[WebGPU support](https://caniuse.com/webgpu),
 the WASM fallback is much slower.
 Kokoro is a lightweight model, but it still takes time to
 load the first time and consumes a lot of memory.
 English is currently the only supported language.
 
-**👉 If you're using a desktop browser, check out the
-[IN-BROWSER DEMO](https://met4citizen.github.io/HeadTTS/)!** - If
+**👉 [IN-BROWSER DEMO](https://met4citizen.github.io/HeadTTS/)!** - If
 your browser doesn't have WebGPU support enabled,
 the demo app uses WASM as a fallback.
 
@@ -273,7 +272,7 @@ Note: Microsoft has stopped publishing macOS x86_64 binaries for ONNX Runtime. I
 Start the server:
 
 ```bash
-npm start
+npm run start
 ```
 
 <details>
@@ -545,17 +544,12 @@ TTS Engine/Setup |`FIL`<sup>\[1]</sup>|`FBL`<sup>\[2]</sup>|`RTF`<sup>\[3]</sup>
 HeadTTS, Chrome, WebGPU/fp32 | 6.7s | 678ms | **0.21**
 HeadTTS, Edge, WebGPU/fp32 | 6.2s | 601ms | **0.20**
 HeadTTS, Safari, WebGPU/fp32 | 11.1s | 1082ms | 0.35
-HeadTTS, Chrome, WASM/q4 | 45.4s | 4401ms | 1.46
-HeadTTS, Edge, WASM/q4 | 45.4s | 4392ms | 1.45
-HeadTTS, Safari, WASM/q4 | 45.2s | 4390ms | 1.45
-HeadTTS, Node/WS, WebGPU/fp32, 1 thread | 5.7s | 578ms | **0.18**
-HeadTTS, Node/WS, WebGPU/fp32, 2 threads | 3.6s | 678ms | **0.11**
-HeadTTS, Node/WS, CPU/fp32, 1 thread | 6.8s | 674ms | 0.21
-HeadTTS, Node/WS, CPU/fp32, 4 threads | 7.3s | 2837ms | 0.23
-HeadTTS, Node/REST, WebGPU/fp32, 1 thread | 5.7s | 1228ms | **0.18**
-HeadTTS, Node/REST, WebGPU/fp32, 2 threads | 3.6s | 707ms | **0.11**
-HeadTTS, Node/REST, CPU/fp32, 1 thread | 6.8s | 677ms | 0.21
-HeadTTS, Node/REST, CPU/fp32, 4 threads | 7.2s | 2736ms | 0.23
+HeadTTS, Firefox, WebGPU/fp32 | 20.6s | 2018ms | 0.65
+HeadTTS, WASM/q4 | 45.4s | 4401ms | 1.46
+HeadTTS, Node, WebGPU/fp32, 1 thread | 5.7s | 578ms | **0.18**
+HeadTTS, Node, WebGPU/fp32, 2 threads | 3.6s | 678ms | **0.11**
+HeadTTS, Node, CPU/fp32, 1 thread | 6.8s | 674ms | 0.21
+HeadTTS, Node, CPU/fp32, 4 threads | 7.3s | 2837ms | 0.23
 ElevenLabs, WebSocket | 4.8s | 977ms | 0.20
 ElevenLabs, REST | 11.3s | 1097ms | 0.46
 ElevenLabs, REST, Flash_v2_5 | 4.8s | 581ms | 0.22
@@ -578,7 +572,7 @@ audio. If RTF < 1, synthesis is faster than real-time (i.e., good).
 macOS 27.2.1, Metal2 GPU 10 cores, 300/50 Mbit/s internet connection.
 The latest Google Chrome (158.0.8127.88),
 Edge (158.0.4370.45),
-Safari (27.2) desktop browsers.
+Safari (27.2), and Firefox (161.0) desktop browsers.
 
 All test cases use WAV or raw PCM 16bit LE format and the "List 1" of the
 [Harvard Sentences](https://www.cs.columbia.edu/~hgs/audio/harvard.html):
