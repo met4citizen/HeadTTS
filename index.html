@@ -82,6 +82,14 @@
         }
       }
     };
+    
+    // Get URL parameters
+    function getUrlParameter(name) {
+      name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+      var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+      var results = regex.exec(location.href);
+      return results === null ? false : decodeURIComponent(results[1].replace(/\+/g, '    '));
+    }
 
     /**
     * Load the currently selected avatar and voice.
@@ -202,7 +210,8 @@
 
       // Instantiate HeadTTS text-to-speech class
       headtts = new HeadTTS({
-        transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.0.0/dist/transformers.min.js",
+        transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3/dist/transformers.min.js",
+        model: getUrlParameter('model') || "met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS",
         endpoints: [ "webgpu", "wasm" ], // Endpoints
         languages: ["en-us"], // Language to be pre-loaded
         voices: ["af_bella","am_fenrir"], // Voices to be pre-loaded
