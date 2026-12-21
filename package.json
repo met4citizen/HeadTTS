@@ -1,6 +1,6 @@
 {
   "name": "@met4citizen/headtts",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "HeadTTS: A free Javascript text-to-speech with timestamps and visemes.",
   "main": "modules/headtts.mjs",
   "type": "module",

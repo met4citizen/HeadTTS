@@ -14,7 +14,7 @@
 
     "transformersModule": "@huggingface/transformers",
 
-    "model": "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped",
+    "model": "met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS",
     "dtype": "fp32",
     "device": "webgpu",
     "styleDim": 256,

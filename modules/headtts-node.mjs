@@ -50,7 +50,7 @@ const config = {
     threads: 1,
     transformersModule: "@huggingface/transformers",
     
-    model: "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped",
+    model: "met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS",
     dtype: "fp32",
     device: "cpu",
     styleDim: 256,
@@ -195,7 +195,8 @@ for( let i=0; i<config.tts.threads; i++ ) {
   const data = {};
   [ "transformersModule", "model", "dtype", "device", "styleDim", "frameRate",
     "languages", "dictionaryPath", "voicePath", "voices", "audioSampleRate",
-    "deltaStart", "deltaEnd", "trace" ].forEach( x => data[x] = config.tts[x] );
+    "deltaStart", "deltaEnd" ].forEach( x => data[x] = config.tts[x] );
+  data.trace = config.trace;
   
   // Node.js WebGPU is not thread safe, so we can only have one thread for WebGPU
   if ( data.device === "webgpu" && i > 0 ) {

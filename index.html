@@ -209,10 +209,18 @@
       });
 
       // Instantiate HeadTTS text-to-speech class
+      let endpoints = []; // Endpoints
+      if ( getUrlParameter('webgpu') ) endpoints.push('webgpu');
+      if ( getUrlParameter('wasm') ) endpoints.push('wasm');
+      if ( endpoints.length === 0 ) endpoints = [ "webgpu", "wasm" ];
+
+      // Instantiate HeadTTS text-to-speech class
       headtts = new HeadTTS({
-        transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3/dist/transformers.min.js",
+        transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3",
         model: getUrlParameter('model') || "met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS",
-        endpoints: [ "webgpu", "wasm" ], // Endpoints
+        dtypeWebgpu: getUrlParameter('webgpu') || "fp32",
+        dtypeWasm: getUrlParameter('wasm') || "uint8",
+        endpoints,
         languages: ["en-us"], // Language to be pre-loaded
         voices: ["af_bella","am_fenrir"], // Voices to be pre-loaded
         voiceURL: "../voices", // Use local voice files

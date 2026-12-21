@@ -3,7 +3,7 @@
 **HeadTTS** is a free JavaScript text-to-speech (TTS) solution that
 provides phoneme-level timestamps and Oculus visemes for lip-sync, in addition
 to audio output (WAV/PCM). It uses
-[Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped)
+[Kokoro](https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS)
 neural model and voices, and inference can run entirely in
 the browser (WebGPU or WASM), or alternatively
 on a Node.js WebSocket/RESTful server (WebGPU or CPU).
@@ -29,13 +29,13 @@ the demo app uses WASM as a fallback.
 The project uses [websockets/ws](https://github.com/websockets/ws) (MIT License),
 [hugginface/transformers.js (with ONNX Runtime)](https://github.com/huggingface/transformers.js/)
 (Apache 2.0 License) and
-[onnx-community/Kokoro-82M-v1.0-ONNX-timestamped](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped)
+[met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS](https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS)
 (Apache 2.0 License) as runtime dependencies. For information on
 language modules and dictionaries, see Appendix B. Using
 [jest](https://jestjs.io) for testing.
 
 You can find the list of supported English voices and voice samples
-[here](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped#voicessamples).
+[here](https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS#voicessamples).
 
 ---
 
@@ -79,16 +79,16 @@ Option | Description | Default value
 `endpoints` | List of WebSocket/RESTful servers or backends `webgpu` or `wasm`, in order of priority. If one fails, the next is used.  | `["webgpu",`<br>` "wasm"]`
 `audioCtx` | Audio context for creating audio buffers. If `null`, a new one is created. | `null`
 `workerModule` | URL of the HeadTTS Web Worker module. Enables use from a CDN. If set to `null`, the relative path/file `./worker-tts.mjs` is used. | `null`
-`transformersModule` | URL of the `transformers.js` module to load. | `"https://cdn.jsdelivr.net/npm/`<br>`@huggingface/transformers@4.0.0`<br>`/dist/transformers.min.js"`
-`model` | Kokoro text-to-speech ONNX model (timestamped) used for in-browser inference. | `"onnx-community/`<br>`Kokoro-82M-v1.0-ONNX-timestamped"`
-`dtypeWebgpu` | Data type precision for WebGPU inference: `"fp32"` (recommended), `"fp16"`, `"q8"`, `"q4"`, or `"q4f16"`.  | `"fp32"`
-`dtypeWasm` | Data type precision for WASM inference: `"fp32"`, `"fp16"`, `"q8"`, `"q4"`, or `"q4f16"`. | `"q4"`
+`transformersModule` | URL of the `transformers.js` module to load. | `"https://cdn.jsdelivr.net/npm/`<br>`@huggingface/transformers@4.3"`
+`model` | Kokoro text-to-speech ONNX model (timestamped) used for in-browser inference. | `"onnx-community/`<br>`met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS"`
+`dtypeWebgpu` | Data type precision for WebGPU inference. Options: `"fp32"` (safest, 326MB), `"fp16"`, `"q8"`, `"q8f16"` (recommended, 86MB), `"q4"`, `"q4f16"`, `"uint8"`, `"uint8f16"`.  | `"q8f16"`
+`dtypeWasm` | Data type precision for WASM inference. Options: `"fp32"`, `"fp16"`, `"q8"`, `"q8f16"`, `"q4"`, `"q4f16"`, `"uint8"` (recommended, 178MB), `"uint8f16"`. | `"uint8"`
 `styleDim` | Style embedding dimension for inference. | `256`
 `audioSampleRate` | Audio sample rate in Hz for inference. | `24000`
 `frameRate` | Frame rate in FPS for inference. | `40`
 `languages` | Language modules to be pre-loaded. | [`"en-us"`]
 `dictionaryURL` | URL to language dictionaries. Set to `null` to disable dictionaries. | `"../dictionaries"`
-`voiceURL` | URL for loading voices. If the given value is a relative URL, it should be relative to the worker file location. | `"https://huggingface.co/`<br>`onnx-community/`<br>`Kokoro-82M-v1.0-ONNX/`<br>`resolve/main/voices"`
+`voiceURL` | URL for loading voices. If the given value is a relative URL, it should be relative to the worker file location. | `"https://huggingface.co/`<br>`met4citizen/`<br>`Kokoro-82M-v1.0-ONNX-HeadTTS/`<br>`resolve/main/voices"`
 `voices` | Voices to preload (e.g., `["af_bella", "am_fenrir"]`).  | `[]`
 `splitSentences` | Whether to split text into sentences. | `true`
 `splitLength` | Maximum length (in characters) of each text chunk. | `500`
@@ -307,8 +307,8 @@ Property|Description|Default
 `server.corsOrigin` | Value for the `Access-Control-Allow-Origin` header. If `null`, CORS will not be enabled. | `*`
 `tts.threads` | Number of text-to-speech worker threads, ranging from 1 to the number of CPU cores. | `1`
 `tts.transformersModule` | Name of the transformers.js module to use. | `"@huggingface/transformers"`
-`tts.model` | The timestamped Kokoro TTS ONNX model. | `"onnx-community/`<br>`Kokoro-82M-v1.0-ONNX-timestamped"`
-`tts.dtype` | The data type precision used for inference. Available options: `"fp32"`, `"fp16"`, `"q8"`, `"q4"`, or `"q4f16"`.  | `"fp32"`
+`tts.model` | The timestamped Kokoro TTS ONNX model. | `"met4citizen/`<br>`Kokoro-82M-v1.0-ONNX-HeadTTS"`
+`tts.dtype` | The data type precision used for inference. Available options: Options: `"fp32"` (good), `"fp16"`, `"q8"`, `"q8f16"` (recommended for WebGPU, 86MB), `"q4"`, `"q4f16"`, `"uint8"` (recommended for CPU), `"uint8f16"`.  | `"fp32"`
 `tts.device` | Computation backend to use: `"webgpu"` or `"cpu"`. NOTE: Node.js WebGPU implementation in Transformers.js is not thread safe, so we can only have one thread for WebGPU. Others will be automatically started as `"cpu"`. | `"webgpu"`
 `tts.styleDim` | The embedding dimension for style. | `256`
 `tts.audioSampleRate` | Audio sample rate in Hertz (Hz). | `24000`
@@ -525,31 +525,44 @@ ALUMIINI	FOLI	KATT	OKSI	PAPE	SEOS	VENE	VUOK
 
 # Appendix C: Latency
 
-In-browser TTS using WebGPU runs approximately 5x faster than real time
-and about 7x faster than WASM. CPU-based inference on a Node.js server
-performs surprisingly well. However, increasing the thread pool size
-degrades performance. WebGPU inference on a Node.js server is slightly
-faster than CPU inference, but it supports only a single dedicated WebGPU
-thread. On Metal, the fastest HeadTTS configuration is WebGPU with two
-threads where the second thread automatically falls back to CPU execution.
+In Chrome, HeadTTS running on WebGPU with fp32 or q8f16 achieves approximately
+5x real-time performance, while the WASM backend with uint8 runs at nearly
+real-time speed or slightly faster when COOP/COEP is enabled.
 
-I recommend using 32-bit floating point precision (fp32) for the best
-audio quality unless memory consumption becomes a concern.
+For WebGPU, I recommend q8f16 because Kokoro is resilient to quantization,
+and q8f16 offers a relatively small file size (86MB) compared with FP32 (326MB).
+
+For WASM, I recommend uint8 (static quantization, 178 MB) instead of
+q8 (dynamic quantization, 92 MB). At least in my setup static quantization
+seems to be significantly faster.
+
+Note1: To use multithreaded WASM in the browser, your web server must enable
+cross-origin isolation through the appropriate COOP and COEP headers.
+
+Note2: On MacOS with Metal, the fastest HeadTTS configuration in Node.js
+uses WebGPU with two HeadTTS threads, with the second thread
+automatically falling back to CPU.
 
 Unofficial latency results using my own
 [latency test app](https://github.com/met4citizen/HeadTTS/blob/main/tests/latency.html):
 
 TTS Engine/Setup |`FIL`<sup>\[1]</sup>|`FBL`<sup>\[2]</sup>|`RTF`<sup>\[3]</sup>
 ---|---|---|---
-HeadTTS, Chrome, WebGPU/fp32 | 6.7s | 678ms | **0.21**
-HeadTTS, Edge, WebGPU/fp32 | 6.2s | 601ms | **0.20**
-HeadTTS, Safari, WebGPU/fp32 | 11.1s | 1082ms | 0.35
-HeadTTS, Firefox, WebGPU/fp32 | 20.6s | 2018ms | 0.65
-HeadTTS, WASM/q4 | 45.4s | 4401ms | 1.46
-HeadTTS, Node, WebGPU/fp32, 1 thread | 5.7s | 578ms | **0.18**
-HeadTTS, Node, WebGPU/fp32, 2 threads | 3.6s | 678ms | **0.11**
-HeadTTS, Node, CPU/fp32, 1 thread | 6.8s | 674ms | 0.21
-HeadTTS, Node, CPU/fp32, 4 threads | 7.3s | 2837ms | 0.23
+HeadTTS, Chrome, WebGPU/fp32 | 6.6s | 657ms | 0.21
+HeadTTS, Edge, WebGPU/fp32 | 6.2s | 617ms | 0.20
+HeadTTS, Safari, WebGPU/fp32 | 11.8s | 1209ms | 0.37
+HeadTTS, Firefox, WebGPU/fp32 | 21.3s | 2144ms | 0.67
+HeadTTS, Chrome, WebGPU/q8f16 | 6.6s | 663ms | **0.21**
+HeadTTS, Edge, WebGPU/q8f16 | 6.2s | 624ms | **0.19**
+HeadTTS, Safari, WebGPU/q8f16 | 11.8s | 1166ms | 0.37
+HeadTTS, Firefox, WebGPU/q8f16 | 21.2s | 2040ms | 0.67
+HeadTTS, WASM/q8 | 32.9s | 3594ms | 1.04
+HeadTTS, WASM/uint8 | 18.7s | 1806ms | **0.58**
+HeadTTS, Node, WebGPU/fp32, 1 thread | 5.7s | 578ms | 0.18
+HeadTTS, Node, WebGPU/q8f16, 1 thread | 5.9s | 611ms | 0.19
+HeadTTS, Node, CPU/fp32 | 6.9s | 682ms | 0.22
+HeadTTS, Node, CPU/uint8 | 5.9s | 588ms | 0.18
+HeadTTS, Node, WebGPU/fp32, 2 threads | 4.0s | 772ms | **0.12**
 ElevenLabs, WebSocket | 4.8s | 977ms | 0.20
 ElevenLabs, REST | 11.3s | 1097ms | 0.46
 ElevenLabs, REST, Flash_v2_5 | 4.8s | 581ms | 0.22
@@ -570,8 +583,7 @@ audio. If RTF < 1, synthesis is faster than real-time (i.e., good).
 
 **Test setup**: Macbook Air M2 laptop, 8 cores, 16GB memory,
 macOS 27.2.1, Metal2 GPU 10 cores, 300/50 Mbit/s internet connection.
-The latest Google Chrome (158.0.8127.88),
-Edge (158.0.4370.45),
+The latest Google Chrome (158.0.8127.88), Edge (159.0.4402.72),
 Safari (27.2), and Firefox (161.0) desktop browsers.
 
 All test cases use WAV or raw PCM 16bit LE format and the "List 1" of the

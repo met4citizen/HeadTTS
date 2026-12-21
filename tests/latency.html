@@ -42,9 +42,17 @@
         fn: headttsTestRun,
         params: [ "webgpu", "fp32" ]
       },
-      "headtts-browser-q4-wasm": {
+      "headtts-browser-q8f16-webgpu": {
         fn: headttsTestRun,
-        params: [ "wasm", "q4" ]
+        params: [ "webgpu", "q8f16" ]
+      },
+      "headtts-browser-q8-wasm": {
+        fn: headttsTestRun,
+        params: [ "wasm", "q8" ]
+      },
+      "headtts-browser-uint8-wasm": {
+        fn: headttsTestRun,
+        params: [ "wasm", "uint8" ]
       },
       "headtts-node-websocket": {
         fn: headttsTestRun,

@@ -37,17 +37,17 @@ class HeadTTS {
       audioCtx: null,
 
       workerModule: null,
-      transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3/dist/transformers.min.js",
+      transformersModule: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3",
 
-      model: "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped",
-      dtypeWebgpu: "fp32", // "fp32" | "fp16" | "q8" | "q4" | "q4f16"
-      dtypeWasm: "q4", // "fp32" | "fp16" | "q8" | "q4" | "q4f16"
+      model: "met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS",
+      dtypeWebgpu: "fp32", // "fp32" | "fp16" | "q8" | "q8f16" | "q4" | "q4f16" | "uint8" | "uint8f16"
+      dtypeWasm: "uint8", // "fp32" | "fp16" | "q8" | "q8f16" | "q4" | "q4f16" | "uint8" | "uint8f16"
       styleDim: 256,
       frameRate: 40,
       audioSampleRate: 24000,
       languages: ['en-us'], // Language modules to be preloaded
       dictionaryURL: "../dictionaries",
-      voiceURL: "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices",
+      voiceURL: "https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS/resolve/main/voices",
       voices: [], // Voices to be pre-loaded
 
       deltaStart: -10,
