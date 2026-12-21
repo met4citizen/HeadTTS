@@ -62,12 +62,12 @@ set the `workerModule` and `dictionaryURL` options explicitly,
 as the default relative paths will likely not work:
 
 ```javascript
-import { HeadTTS } from "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/+esm";
+import { HeadTTS } from "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@2.0/+esm";
 
 const headtts = new HeadTTS({
   /* ... */
-  workerModule: "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/modules/worker-tts.mjs",
-  dictionaryURL: "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/dictionaries/"
+  workerModule: "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@2.0/modules/worker-tts.mjs",
+  dictionaryURL: "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@2.0/dictionaries/"
 });
 ```
 
